@@ -1,0 +1,16 @@
+[Unit]
+Description=Arch Linux System Updater
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Run as root for pacman, but script handles yay as user
+ExecStart=/usr/bin/python3 /home/fahad/code/arch-updater/arch-update.py
+# If you want to run yay as your user, use:
+# ExecStart=/bin/sh -c 'sudo /usr/bin/python3 /home/fahad/code/arch-update.py'
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
