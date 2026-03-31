@@ -6,9 +6,11 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 # Run as root for pacman, but script handles yay as user
-ExecStart=/usr/bin/python3 /home/fahad/code/arch-updater/arch-update.py
+# NOTE: Update this path to where you cloned the repository
+ExecStart=/usr/bin/python3 /opt/arch-updater/arch-update.py
 # If you want to run yay as your user, use:
-# ExecStart=/bin/sh -c 'sudo /usr/bin/python3 /home/fahad/code/arch-update.py'
+# Alternative: Run as your user with sudo for pacman
+# ExecStart=/bin/sh -c 'sudo -u YOUR_USERNAME /usr/bin/python3 /opt/arch-updater/arch-update.py'
 StandardOutput=journal
 StandardError=journal
 
